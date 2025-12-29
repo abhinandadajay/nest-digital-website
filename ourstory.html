@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeST Digital Full Layout</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <link rel="stylesheet" href="index.css"> 
+    
+    <style>
+        /* ADDED: Simple style for carousel images if you don't have this in index.css */
+        .carousel-item img {
+            height: 500px; /* Set a fixed height for visual consistency */
+            object-fit: cover; /* Ensures images fill the area nicely */
+        }
+
+        /* --- NEW STYLES FOR METRICS SECTION --- */
+        /* Increased size and black color for the numbers (60+, 25, 10+) */
+        .metrics-section .metric-number {
+            font-size: 4em; /* Increased size */
+            color: #000000; /* Set color to Black */
+            font-weight: 700; /* Ensure they stand out */
+        }
+        
+        /* Navy Blue color for the labels (CLIENTS, YEARS, PRESENCE) */
+        .metrics-section .metric-label {
+            color: #004d99; /* Navy Blue color (a common primary blue) */
+            font-weight: 500;
+        }
+
+        /* --- STYLES TO FORCE VERTICAL LAYOUT (OVERRIDE) --- */
+        /* >>> MODIFIED: Added !important to guarantee vertical stacking over external CSS <<< */
+        .metrics-section .metrics-container {
+            /* Override horizontal flex display in index.css to stack vertically */
+            display: flex !important; 
+            flex-direction: column !important; /* Stacks items vertically */
+            align-items: center !important; /* Centers the whole stack horizontally */
+            padding-top: 30px;
+            padding-bottom: 30px;
+        }
+        /* >>> END MODIFIED <<< */
+
+        .metrics-section .metric-item {
+            /* Give each item full width in the column and add spacing */
+            width: 100%; /* Take full available width */
+            max-width: 300px; /* Optional: Limit width for aesthetics on wide screens */
+            margin-bottom: 20px; /* Add vertical space between items */
+            padding: 15px 0;
+            border-bottom: 1px solid #e0e0e0; /* Add a subtle separator */
+        }
+
+        /* Remove border/margin from the last item */
+        .metrics-section .metric-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+        /* ------------------------------------- */
+
+        /* --- NEW STYLES FOR INDUSTRIES SECTION --- */
+        .industries-section {
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .industries-title {
+            color: #004d99; /* Navy blue */
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 40px;
+        }
+
+        .industry-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .industry-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 120px;
+            text-align: center;
+            padding: 10px;
+        }
+
+        .industry-item img {
+            width: 50px;
+            height: 50px;
+            margin-bottom: 10px;
+        }
+
+        .industry-item span {
+            font-size: 0.9em;
+            color: #333;
+            font-weight: 500;
+        }
+
+        /* --- NEW STYLES FOR INDUSTRIES HERO BANNER --- */
+        .industries-hero-banner {
+            position: relative;
+            background-image: url('industrial_engineer_image.jpg'); /* Placeholder image for industrial setting */
+            background-size: cover;
+            background-position: center;
+            height: 350px; /* Define height */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+        }
+
+        .industries-hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5); /* Dark overlay */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .industries-hero-overlay h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .industries-hero-overlay p {
+            font-size: 1.2rem;
+            font-weight: 300;
+        }
+        
+        /* --- FOOTER STYLES --- */
+        .footer {
+            background-color: #001f4d; /* Dark Navy Blue background */
+            color: #ffffff; /* White text color */
+            padding: 40px 20px 20px; /* Top, horizontal, and bottom padding */
+            font-family: Arial, sans-serif;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap; /* Allows sections to stack on smaller screens */
+            justify-content: space-around; /* Distributes space evenly between sections */
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-bottom: 30px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1); /* Subtle separator line */
+        }
+
+        .footer-section {
+            flex: 1; /* Allows sections to grow */
+            min-width: 200px; /* Minimum width before wrapping */
+            margin: 20px;
+        }
+
+        /* Headings (h5) for footer sections */
+        .footer-section h5 {
+            color: #f8f8f8; /* Slightly off-white for headings */
+            font-size: 1.2em;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #004d99; /* Navy blue underline for emphasis */
+            padding-bottom: 5px;
+            display: inline-block;
+        }
+
+        /* Paragraph text in sections */
+        .footer-section p {
+            font-size: 0.9em;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.7); /* Slightly muted text */
+        }
+
+        /* Quick Links List */
+        .footer-section ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 8px;
+        }
+
+        .footer-section ul li a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.9em;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section ul li a:hover {
+            color: #f86f7b; /* Pink hover color for interactivity */
+        }
+
+        /* Social Links */
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            color: #ffffff;
+            font-size: 1.5em;
+            transition: color 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: #f86f7b; /* Pink hover color */
+        }
+
+        /* Footer Bottom (Copyright) */
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+        }
+
+        .footer-bottom p {
+            margin: 0;
+            font-size: 0.75em;
+            color: rgba(255, 255, 255, 0.5); /* Very light gray for legal text */
+        }
+
+        /* --- Media Queries for Responsiveness --- */
+        @media (max-width: 768px) {
+            .footer-content {
+                flex-direction: column; /* Stack sections vertically on small screens */
+                align-items: center;
+                padding: 0 10px;
+            }
+
+            .footer-section {
+                margin: 20px 0;
+                text-align: center;
+                min-width: 100%;
+            }
+
+            .footer-section h5 {
+                border-bottom: none; /* Remove underline when stacked */
+                padding-bottom: 0;
+            }
+
+            .footer-section ul {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .social-links {
+                justify-content: center; /* Center social icons */
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <nav class="navbar navbar-expand-lg custom-navbar">
+        <div class="container-fluid custom-container">
+            
+            <a class="navbar-brand me-auto" href="#">
+                <img src="Group-82.png" alt="NeST Digital Logo" class="brand-logo"> 
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavContent" aria-controls="navbarNavContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNavContent">
+                <ul class="navbar-nav me-3"> 
+                    
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            ABOUT US
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#">Our Story</a></li>
+                            <li><a class="dropdown-item" href="#">Leadership</a></li>
+                        </ul>
+                    </li>
+                    
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            SERVICES
+                        </a>
+                    </li>
+                    
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">CAREERS</a>
+                    </li>
+                </ul>
+
+                <a href="#" class="btn btn-primary contact-button">CONTACT US</a>
+                
+                <a href="#" class="nav-link search-icon-link"><i class="fas fa-search"></i></a>
+            </div>
+        </div>
+    </nav>
+    
+    <div class="container-fluid p-0">
+        <div id="carouselExampleCaptions" class="carousel slide">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="2" aria-label="Slide 3"></button>
+            </div>
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <img src="Big data analytics illustration on dark background _ Premium Photo.jpg" class="d-block w-100" alt="Slide 1 Image">
+                    <div class="carousel-caption d-none d-md-block">
+                        <h5>code smarter with AI.</h5>
+                        <p>Discover how Al can supercharge your coding - faster builds, cleaner code, and smarter testing.</p>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <img src="background in the concept of technology_ _ Premium Vector.jpg" class="d-block w-100" alt="Slide 2 Image">
+                    <div class="carousel-caption d-none d-md-block">
+                        <h5>still developing data solution manually
+</h5>
+                        <p>This white paper shows how to streamline Databricks deployments with Azure DevOps -automating, governing, and securing every step of your data delivery process.</p>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <img src="Businessman holds digital table press info graphic icon of community technology digital_Concept Communication Network.jpg" class="d-block w-100" alt="Slide 3 Image">
+                    <div class="carousel-caption d-none d-md-block">
+                        <h5>the people behind the purpose
+</h5>
+                        <p>the purpose driven ledaership to everydyinspiration-discover the human stories powering NeST Digital.</p>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
+    </div>
+    
+    <section class="metrics-section">
+        <div class="metrics-container container">
+            
+            <div class="metric-item">
+                <div class="metric-number">60+</div>
+                <div class="metric-label">CLIENTS</div>
+            </div>
+
+            <div class="metric-item">
+                <div class="metric-number">25</div>
+                <div class="metric-label">YEARS OF IT SOLUTIONS</div>
+            </div>
+
+            <div class="metric-item">
+                <div class="metric-number">10+</div>
+                <div class="metric-label">GLOBAL PRESENCE</div>
+            </div>
+            
+        </div>
+    </section>
+    
+    <section class="mission-section">
+        <div class="mission-hero">
+            <img src="Understanding World Trade Organization_ The 5 Principles Guiding International Trade.jpg" alt="Team discussing technology" class="mission-background-image">
+            <div class="mission-overlay">
+                <h2 class="mission-title">Harnessing world-class technology</h2>
+                <p class="mission-subtitle">CREATING BOUNDLESS IMPACT</p>
+            </div>
+        </div>
+        
+        <div class="mission-content container">
+            
+            <div class="accordion" id="missionVisionAccordion">
+                
+                <div class="accordion-item custom-accordion-item">
+                    <h2 class="accordion-header" id="headingMission">
+                        <button class="accordion-button custom-accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseMission1" aria-expanded="true" aria-controls="collapseMission1">
+                            Mission
+                        </button>
+                    </h2>
+                    <div id="collapseMission1" class="accordion-collapse collapse show" aria-labelledby="headingMission" data-bs-parent="#missionVisionAccordion">
+                        <div class="accordion-body custom-accordion-body">
+                            <p>Our mission is to **empower global businesses** through innovative, world-class technology solutions, driving operational efficiency, and creating sustained competitive advantages in the digital landscape.</p>
+                            <p>We are dedicated to fostering a culture of excellence and ethical practices while delivering cutting-edge digital transformation services across diverse industries.</p>
+                            <div class="accordion-body-image">
+                                <img src="Big data analytics illustration on dark background _ Premium Photo.jpg" alt="Mission Abstract Image" class="img-fluid">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item custom-accordion-item">
+                    <h2 class="accordion-header" id="headingVision">
+                        <button class="accordion-button custom-accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseVision2" aria-expanded="false" aria-controls="collapseVision2">
+                            vision
+                        </button>
+                    </h2>
+                    <div id="collapseVision2" class="accordion-collapse collapse" aria-labelledby="headingVision" data-bs-parent="#missionVisionAccordion">
+                        <div class="accordion-body custom-accordion-body">
+                            <p>Be a global technology driven company contributing to the enhancement of quality of life of the people and provide best value for all stake holders..</p>
+                            <div class="accordion-body-image">
+                                <img src="Screenshot 2025-12-16 230256.png" alt="Mission Abstract Image" class="img-fluid">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item custom-accordion-item">
+                    <h2 class="accordion-header" id="headingWho">
+                        <button class="accordion-button custom-accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseWho3" aria-expanded="false" aria-controls="collapseWho3">
+                            Who we are
+                        </button>
+                    </h2>
+                    <div id="collapseWho3" class="accordion-collapse collapse" aria-labelledby="headingWho" data-bs-parent="#missionVisionAccordion">
+                        <div class="accordion-body custom-accordion-body">
+                            <p>Engineering Transformation. NeST Digital is the software arm of the globally trusted NeST Group of companies. We combine our Specialized Manufacturing Services, Engineering Design and Software Services under one roof to provide transformative turnkey solutions to customers..</p>
+                            <div class="accordion-body-image">
+                                <img src="Businessman holds digital table press info graphic icon of community technology digital_Concept Communication Network.jpg" alt="Mission Abstract Image" class="img-fluid">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item custom-accordion-item">
+                    <h2 class="accordion-header" id="headingBelief">
+                        <button class="accordion-button custom-accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseBelief4" aria-expanded="false" aria-controls="collapseBelief4">
+                            What we believe in
+                        </button>
+                    </h2>
+                    <div id="collapseBelief4" class="accordion-collapse collapse" aria-labelledby="headingBelief" data-bs-parent="#missionVisionAccordion">
+                        <div class="accordion-body custom-accordion-body">
+                            <p>Our core values make us who we are today
+                                Our purpose and principles have shaped us into who we are today and they enable us to strive for greater heights. Every decision we make is closely aligned with our principles. These help us raise our bar, dive deep into challenges to achieve game-changing outcomes..</p>
+                            <div class="accordion-body-image">
+                                <img src="As Melhores Corretoras para Investir em 2025_ Descubra a Ideal para Você.jpg" alt="Mission Abstract Image" class="img-fluid">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="industries-section">
+        <div class="container">
+            <h2 class="industries-title">Industries</h2>
+            
+            <div class="industry-grid">
+                <div class="industry-item">
+                    <img src="h (6).png" alt="Mobility Icon">
+                    <span>Mobility</span>
+                </div>
+
+                <div class="industry-item">
+                    <img src="h (1).png" alt="Healthcare Icon">
+                    <span>Healthcare</span>
+                </div>
+
+                <div class="industry-item">
+                    <img src="h (2).png" alt="Aerospace & Defence Icon">
+                    <span>Aerospace & Defence</span>
+                </div>
+
+                <div class="industry-item">
+                    <img src="h (3).png" alt="Locomotive Icon">
+                    <span>Locomotive</span>
+                </div>
+
+                <div class="industry-item">
+                    <img src="h (4).png" alt="Industrial Icon">
+                    <span>Industrial</span>
+                </div>
+
+                <div class="industry-item">
+                    <img src="h (5).png" alt="Banking & Finance Icon">
+                    <span>Banking & Finance</span>
+                </div>
+
+                <div class="industry-item">
+                    <img src="h (7).png" alt="Insurance Icon">
+                    <span>Insurance</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="industries-hero-banner">
+        <img src="Manufacturing Trends in 2025.jpg" alt="Engineer working on machine" style="position: absolute; width: 100%; height: 100%; object-fit: cover;">
+        <div class="industries-hero-overlay">
+            <h2>Enter a world of opportunities!
+Meet new People | Explore the World | Design the Future
+Be a NeSTian!</h2>
+        </div>
+    </div>
+    <footer class="footer">
+    <div class="footer-content">
+        <div class="footer-section">
+            <h5>About NeST Digital</h5>
+            <p>We deliver world-class digital solutions combining domain expertise with innovative platforms.</p>
+        </div>
+        <div class="footer-section">
+            <h5>Quick Links</h5>
+            <ul>
+                <li><a href="#">About Us</a></li>
+                <li><a href="#">Services</a></li>
+                <li><a href="#">Careers</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <h5>Follow Us</h5>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2025 NeST Digital. All rights reserved | Legal Disclaimer| Disclaimer: Fraud Recruitment Offers | A NeST Group Company</p>
+    </div>
+</footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    
+    <script src="script.js"></script> 
+</body>
+</html>

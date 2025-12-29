@@ -1,0 +1,18 @@
+/* --- STYLES TO FORCE VERTICAL LAYOUT (OVERRIDE) --- */
+        .metrics-section .metrics-container {
+            
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            padding-top: 30px;
+            padding-bottom: 30px;
+        }
+
+        .metrics-section .metric-item {
+    
+            width: 100%; 
+            max-width: 300px; 
+            margin-bottom: 20px; 
+            padding: 15px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }

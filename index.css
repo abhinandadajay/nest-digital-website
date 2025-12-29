@@ -1,0 +1,262 @@
+/* ADDED: Simple style for carousel images */
+.carousel-item img {
+    height: 500px; /* Set a fixed height for visual consistency */
+    object-fit: cover; /* Ensures images fill the area nicely */
+}
+
+/* --- NEW STYLES FOR METRICS SECTION --- */
+.metrics-section .metric-number {
+    font-size: 4em; /* Increased size */
+    color: #000000; /* Set color to Black */
+    font-weight: 700; /* Ensure they stand out */
+}
+
+.metrics-section .metric-label {
+    color: #004d99; /* Navy Blue color */
+    font-weight: 500;
+}
+
+/* --- STYLES TO FORCE VERTICAL LAYOUT --- */
+.metrics-section .metrics-container {
+    display: flex !important; 
+    flex-direction: column !important; /* Stacks items vertically */
+    align-items: center !important; /* Centers the whole stack horizontally */
+    padding-top: 30px;
+    padding-bottom: 30px;
+}
+
+.metrics-section .metric-item {
+    width: 100%; /* Take full available width */
+    max-width: 300px; 
+    margin-bottom: 20px; 
+    padding: 15px 0;
+    border-bottom: 1px solid #e0e0e0; /* Add a subtle separator */
+}
+
+.metrics-section .metric-item:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+/* --- NEW STYLES FOR INDUSTRIES SECTION --- */
+.industries-section {
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.industries-title {
+    color: #004d99; 
+    font-size: 2.5em;
+    font-weight: bold;
+    margin-bottom: 40px;
+}
+
+.industry-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.industry-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 120px;
+    text-align: center;
+    padding: 10px;
+}
+
+.industry-item img {
+    width: 50px;
+    height: 50px;
+    margin-bottom: 10px;
+}
+
+.industry-item span {
+    font-size: 0.9em;
+    color: #333;
+    font-weight: 500;
+}
+
+/* --- NEW STYLES FOR INDUSTRIES HERO BANNER --- */
+.industries-hero-banner {
+    position: relative;
+    background-image: url('industrial_engineer_image.jpg'); 
+    background-size: cover;
+    background-position: center;
+    height: 350px; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-align: center;
+}
+
+.industries-hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5); 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.industries-hero-overlay h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.industries-hero-overlay p {
+    font-size: 1.2rem;
+    font-weight: 300;
+}
+
+/* --- FOOTER STYLES --- */
+.footer {
+    background-color: #001f4d; 
+    color: #ffffff; 
+    padding: 40px 20px 20px; 
+    font-family: Arial, sans-serif;
+}
+
+.footer-content {
+    display: flex;
+    flex-wrap: wrap; 
+    justify-content: space-around; 
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-bottom: 30px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1); 
+}
+
+.footer-section {
+    flex: 1; 
+    min-width: 200px; 
+    margin: 20px;
+}
+
+.footer-section h5 {
+    color: #f8f8f8; 
+    font-size: 1.2em;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #004d99; 
+    padding-bottom: 5px;
+    display: inline-block;
+}
+
+.footer-section p {
+    font-size: 0.9em;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.7); 
+}
+
+.footer-section ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-section ul li {
+    margin-bottom: 8px;
+}
+
+.footer-section ul li a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 0.9em;
+    transition: color 0.3s ease;
+}
+
+.footer-section ul li a:hover {
+    color: #f86f7b; 
+}
+
+.social-links {
+    display: flex;
+    gap: 15px;
+}
+
+.social-links a {
+    color: #ffffff;
+    font-size: 1.5em;
+    transition: color 0.3s ease;
+}
+
+.social-links a:hover {
+    color: #f86f7b; 
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 20px;
+}
+
+.footer-bottom p {
+    margin: 0;
+    font-size: 0.75em;
+    color: rgba(255, 255, 255, 0.5); 
+}
+
+/* --- Media Queries --- */
+@media (max-width: 768px) {
+    .footer-content {
+        flex-direction: column; 
+        align-items: center;
+        padding: 0 10px;
+    }
+
+    .footer-section {
+        margin: 20px 0;
+        text-align: center;
+        min-width: 100%;
+    }
+
+    .footer-section h5 {
+        border-bottom: none; 
+        padding-bottom: 0;
+    }
+
+    .footer-section ul {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .social-links {
+        justify-content: center; 
+    }
+}
+
+/* Animation Logic */
+@keyframes scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+/* Pause animation on hover */
+.marquee-container:hover .marquee-content {
+    animation-play-state: paused;
+    /* Animation Logic */
+@keyframes scroll {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%); /* Moves exactly half-way (the first set) */
+    }
+}
+
+/* Pause animation on hover */
+.marquee-container:hover .marquee-content {
+    animation-play-state: paused;
+}
+}
